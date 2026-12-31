@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for Gauri</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,
+        #fff8ed, #fce4ec, #f3e5f5);
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 460px;
+    padding: 38px 28px;
+    text-align: center;
+    background: rgba(255,255,255,0.78);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(120,75,90,0.13);
+    backdrop-filter: blur(15px);
+    animation: fadeIn 0.7s ease;
+    z-index: 2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.flower {
+    font-size: 65px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+h1 {
+    color: #a65b72;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin: 18px 0;
+}
+
+h2, h3 {
+    color: #a65b72;
+    font-family: Georgia, serif;
+    margin-bottom: 14px;
+}
+
+p {
+    color: #77636c;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+button {
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 15px;
+    border: 1px solid #d8b477;
+    border-radius: 30px;
+    color: white;
+    background: linear-gradient(135deg,#c77b91,#b56b82);
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #c77b9144;
+}
+
+.message {
+    padding: 22px;
+    margin-top: 20px;
+    border-radius: 20px;
+    background: #fff7f1;
+    border: 1px solid #f0dfd0;
+}
+
+.code-box {
+    padding: 20px;
+    margin: 20px 0;
+    background: #fff8f0;
+    border: 1px solid #ead7bd;
+    border-radius: 15px;
+    color: #a65b72;
+    line-height: 1.8;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: rise 9s linear infinite;
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 1;
+}
+
+#response {
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+    }
+}
+
+@media(max-width:480px) {
+    .container {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="welcome">
+    <div class="flower">🌷</div>
+    <h1>Hey Gauri!</h1>
+    <p>Welcome to this little corner of the internet.</p>
+    <p>No assignments, no coding errors, just a little surprise made with creativity. 😊</p>
+    <button onclick="showScreen('secondPage')">
+        Let's explore ✨
+    </button>
+</div>
+
+<div class="container hidden" id="secondPage">
+    <div class="flower">💌</div>
+    <h1>A Little Surprise!</h1>
+    <p>I wanted to create something a little different for you.</p>
+    <p>So I decided to use my coding skills for something other than assignments! 😂</p>
+    <button onclick="revealMessage()">Open your message 💗</button>
+
+    <div class="message hidden" id="secretMessage">
+        <h2>Hey Gauri! 🌸</h2>
+        <p>I hope this little surprise brings a smile to your face.</p>
+        <p>Sometimes, the simplest things make the nicest memories.</p>
+        <p>Have a wonderful day! ✨</p>
+    </div>
+
+    <button onclick="showScreen('developerPage')">
+        Next surprise ➜
+    </button>
+</div>
+
+<div class="container hidden" id="developerPage">
+    <div class="flower">💻</div>
+    <h1>Developer's Corner</h1>
+    <p>A special little program created for Gauri!</p>
+
+    <div class="code-box">
+        <b>const happiness = () =&gt; {}</b>
+        <p>System status: Ready! ✅</p>
+    </div>
+
+    <h3>Want a little compliment?</h3>
+    <button onclick="generateCompliment()">
+        Generate compliment 💗
+    </button>
+
+    <div class="message hidden" id="complimentBox">
+        <p id="compliment"></p>
+    </div>
+
+    <button onclick="showScreen('invitationPage')">
+        One more surprise... ✨
+    </button>
+</div>
+
+<div class="container hidden" id="invitationPage">
+    <div class="flower">☕</div>
+    <h1>One Little Question...</h1>
+    <p>Gauri, I've enjoyed creating this little website.</p>
+
+    <div class="message">
+        <h2>Would you like to go for a coffee with me?</h2>
+        <p>Just a chance to have a nice conversation and get to know each other better.</p>
+
+        <button onclick="respond('yes')">
+            Yes, sounds lovely! 😊
+        </button>
+
+        <button onclick="respond('maybe')">
+            Maybe sometime 🙂
+        </button>
+
+        <button onclick="respond('no')">
+            No, thank you
+        </button>
+
+        <h3 id="response"></h3>
+    </div>
+</div>
+
+<script>
+
+function showScreen(screenId) {
+    document.querySelectorAll(".container").forEach(screen => {
+        screen.classList.add("hidden");
+    });
+
+    document.getElementById(screenId).classList.remove("hidden");
+    window.scrollTo(0, 0);
+}
+
+function revealMessage() {
+    document.getElementById("secretMessage")
+        .classList.remove("hidden");
+}
+
+const compliments = [
+    "Your smile can brighten an ordinary day! 🌸",
+    "You deserve all the happiness in the world! 💗",
+    "You have a lovely and unique personality! ✨",
+    "Keep being your wonderful self! 🌷",
+    "Never stop spreading positive energy! 😊"
+];
+
+function generateCompliment() {
+    const randomIndex = Math.floor(
+        Math.random() * compliments.length
+    );
+
+    document.getElementById("compliment").innerText =
+        compliments[randomIndex];
+
+    document.getElementById("complimentBox")
+        .classList.remove("hidden");
+}
+
+function respond(answer) {
+    const response = document.getElementById("response");
+
+    if (answer === "yes") {
+        response.innerText =
+            "That's lovely! We can plan a coffee date whenever you're comfortable. ☕";
+    } else if (answer === "maybe") {
+        response.innerText =
+            "Of course! Take your time. 😊";
+    } else {
+        response.innerText =
+            "No worries at all! Thanks for checking out my little website. 🌸";
+    }
+}
+
+const symbols = ["💗", "🌸", "✨", "💕"];
+
+for (let i = 0; i < 15; i++) {
+    const item = document.createElement("div");
+
+    item.className = "heart";
+    item.innerText = symbols[
+        Math.floor(Math.random() * symbols.length)
+    ];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.animationDuration =
+        (5 + Math.random() * 7) + "s";
+    item.style.animationDelay =
+        Math.random() * 5 + "s";
+
+    document.body.appendChild(item);
+}
+
+</script>
+
+</body>
+</html>
+
+
